@@ -9,6 +9,26 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
+// Add Cors
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendOnly",
+        policy =>
+        {
+            policy.WithOrigins(
+                    "",
+                    "http://localhost:5173"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+        });
+});
+
+
+
+
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -70,6 +90,8 @@ if (app.Environment.IsDevelopment())
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
 app.UseHttpsRedirection();
+
+app.UseCors("FrontendOnly");
 
 app.UseAuthorization();
 
