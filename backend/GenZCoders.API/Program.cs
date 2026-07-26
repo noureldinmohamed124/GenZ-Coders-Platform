@@ -17,7 +17,7 @@ builder.Services.AddCors(options =>
         policy =>
         {
             policy.WithOrigins(
-                    "https://gen-z-coders-platform.vercel.app/",
+                    "https://gen-z-coders-platform.vercel.app",
                     "http://localhost:5173",
                     "https://localhost:5173"
             )
